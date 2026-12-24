@@ -34,7 +34,7 @@ export function ui(page: Page) {
     url: page.getByLabel("URL", { exact: true }),
     title: page.getByLabel("Title", { exact: true }),
     tags: page.getByLabel("Tags", { exact: true }),
-    save: page.getByRole("button", { name: "Save bookmark" }),
+    save: page.getByRole("button", { name: "Add bookmark" }),
     savedList,
     /** Bookmark titles in list order (each title is the only link in a list item). */
     titles: savedList.getByRole("link"),
