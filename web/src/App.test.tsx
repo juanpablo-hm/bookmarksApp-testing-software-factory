@@ -37,5 +37,5 @@ it("shows the bookmarks section on the home page", async () => {
   render(<App />);
 
   expect(await screen.findByText("No bookmarks yet.")).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Save bookmark" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Add bookmark" })).toBeInTheDocument();
 });

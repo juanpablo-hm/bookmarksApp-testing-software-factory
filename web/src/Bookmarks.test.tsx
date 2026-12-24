@@ -25,7 +25,7 @@ function fillAndSubmit(url: string, title: string, tags?: string) {
   fireEvent.change(screen.getByLabelText("URL"), { target: { value: url } });
   fireEvent.change(screen.getByLabelText("Title"), { target: { value: title } });
   if (tags !== undefined) fireEvent.change(screen.getByLabelText("Tags"), { target: { value: tags } });
-  fireEvent.click(screen.getByRole("button", { name: "Save bookmark" }));
+  fireEvent.click(screen.getByRole("button", { name: "Add bookmark" }));
 }
 
 const postedBody = (fetchMock: ReturnType<typeof vi.fn>) => {
@@ -327,7 +327,7 @@ describe("tags input", () => {
     expect(input).toHaveAttribute("aria-describedby", "bookmark-tags-hint");
   });
 
-  it("AC27: disables Save bookmark while the request is in flight", async () => {
+  it("AC27: disables Add bookmark while the request is in flight", async () => {
     let resolvePost!: (value: unknown) => void;
     vi.stubGlobal(
       "fetch",
@@ -337,7 +337,7 @@ describe("tags input", () => {
     );
     render(<Bookmarks />);
     await screen.findByText("No bookmarks yet.");
-    const button = screen.getByRole("button", { name: "Save bookmark" });
+    const button = screen.getByRole("button", { name: "Add bookmark" });
 
     fillAndSubmit("https://example.com", "Title", "work");
 
@@ -687,7 +687,7 @@ describe("tag filter", () => {
     });
     await renderAndFilter("A", "work");
     await waitFor(() => expect(titles()).toEqual(["C", "A"]));
-    const save = screen.getByRole("button", { name: "Save bookmark" });
+    const save = screen.getByRole("button", { name: "Add bookmark" });
     save.focus();
 
     fillAndSubmit("https://example.com/9", "Fresh", tags.join(", "));
@@ -1150,7 +1150,7 @@ describe("star button (favorites)", () => {
     const fetchMock = server({ post: () => response(201, bookmark(9, "Fresh")) });
     await renderList();
 
-    const form = screen.getByRole("button", { name: "Save bookmark" }).closest("form")!;
+    const form = screen.getByRole("button", { name: "Add bookmark" }).closest("form")!;
     const named = [...form.querySelectorAll("input, button, select, textarea, [role]")].filter((el) =>
       /favorite/i.test(
         [
@@ -1764,7 +1764,7 @@ describe("favorites only view", () => {
       post: () => response(201, fresh),
     });
     await renderFavoritesWithTag();
-    const save = screen.getByRole("button", { name: "Save bookmark" });
+    const save = screen.getByRole("button", { name: "Add bookmark" });
     save.focus();
 
     fillAndSubmit("https://example.com/9", "Fresh", tags.join(", "));

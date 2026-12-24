@@ -553,7 +553,7 @@ test.describe("favorites UI", () => {
     await expect(form).toHaveCount(1);
     await expect(form.getByRole("checkbox")).toHaveCount(0);
     await expect(form.getByRole("switch")).toHaveCount(0);
-    await expect(form.getByRole("button")).toHaveText(["Save bookmark"]);
+    await expect(form.getByRole("button")).toHaveText(["Add bookmark"]);
     await expect(form.getByLabel(/favorite/i)).toHaveCount(0);
     await expect(form.getByText(/favorite/i)).toHaveCount(0);
 

@@ -101,7 +101,7 @@ query parameter, and the Bookmark schema change. This spec describes behaviour o
 - AC24: Given the user enters a valid URL, a title, and tags `work,, reading ,`, When they submit the form, Then the saved bookmark shows exactly the tags `work` and `reading`.
 - AC25: Given the user enters a valid URL and title and leaves Tags empty, When they submit the form, Then the bookmark is saved and shown with no tags.
 - AC26: Given the server responds 400 with `fields.tags` set, When the user submits the form, Then the message is shown under the Tags input, the input has `aria-invalid="true"` and an `aria-describedby` that points at the message, and the URL, Title, and Tags values are kept.
-- AC27: Given the form is submitting, When the request is in flight, Then the "Save bookmark" button is disabled.
+- AC27: Given the form is submitting, When the request is in flight, Then the "Add bookmark" button is disabled.
 - AC28: Given the server responds with a non-400 error or the network request fails, When the user submits the form, Then the "Error: ..." alert banner is shown and the URL, Title, and Tags values are kept.
 
 ### UI: "Saved" list, unfiltered
